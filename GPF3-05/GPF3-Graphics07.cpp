@@ -46,8 +46,21 @@ void FrameBufferEmulator::drawUser(unsigned char* buff, int mode, int keyLevel, 
 {
 	unsigned char color[3] = { 10, 200, 0 }; // B, G, R
 
-	if (keyTrigger == SDLK_UP) { // 上矢印キーが押されたら
-		radius++;  // 半径を大きくする
+	if (keyTrigger == SDLK_DOWN) {
+		radius--;
 	}
+
+	if (keyLevel == SDLK_RIGHT) {
+		color[0] = 0;
+		color[1] = 0;
+		color[2] = 255; 
+	}
+
+	if (keyLevel == SDLK_LEFT) {
+		color[0] = 255;
+		color[1] = 0;
+		color[2] = 0;
+	}
+
 	drawFilledCircle(buff, width, height, radius, centerX, centerY, color); // 円を描画する
 }
